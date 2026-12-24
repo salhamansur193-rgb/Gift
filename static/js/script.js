@@ -24,7 +24,7 @@ let isOpened = false;
 // ===============================
 
 const arabicMessage =
-    "حبيت نهديك الرساله هذه ك هديه بما انه السنه ايام و هتم و هنبدو سنه جديده حبيت نقولك شكرا على وجودك معاي و لانك مره مره تسمع في فضفتي  و بعض الاحيان واقف معاي ايه صح مرات تكون حقير و بارد لكن قاعد من الناس الي نعتبر فيهم قريبين عليا  صح يمكن منعرفش نعبر بكلامي و مرات ردودي مستفزه ههههههههه مع انك تستهال لكن جديات لافيو لانك في حياتي صفصف و انشاء الله السنه الجديده تكون سنه خير عليك يارب و لافيوو هلبااااااا";
+    "حبيت نهديك الرساله هذه ك هديه بما انه السنه ايام و هتم و هنبدو سنه جديده حبيت نقولك شكرا على وجودك معاي و لانك مره مره تسمع في فضفتي  و بعض الاحيان واقف معاي ايه صح مرات تكون حقير و بارد لكن قاعد من الناس الي نعتبر فيهم قريبين عليا  صح يمكن منعرفش نعبر بكلامي و مرات ردودي مستفزه ههههههههه مع انك تستهال لكن جديات لافيو لانك في حياتي صفصف و انشاء الله السنه الجديده تكون سنه خير عليك يارب و لافيوو";
 
 const endingMessage =
     "With love, always ♡";
@@ -62,16 +62,13 @@ function typeText(element, text, speed, callback) {
 
 }
 
-
 // ===============================
 // OPEN ENVELOPE
 // ===============================
 
 envelope.addEventListener("click", function () {
 
-    if (isOpened) {
-        return;
-    }
+    if (isOpened) return;
 
     isOpened = true;
 
@@ -80,56 +77,30 @@ envelope.addEventListener("click", function () {
     playSong();
     rainRoses();
 
-mainScene.classList.add("opened");
+    mainScene.classList.add("opened");
 
     instruction.textContent = "A little surprise for you ♡";
-
     instruction.style.opacity = "0";
-
-
-    // Wait until the letter reaches its place
 
     setTimeout(function () {
 
-        // Start English message
-
         typeText(
-            englishText,
-            englishMessage,
-            45,
+            arabicText,
+            arabicMessage,
+            65,
 
             function () {
-
-                // Start Arabic message
 
                 setTimeout(function () {
 
                     typeText(
-                        arabicText,
-                        arabicMessage,
-                        65,
+                        endingText,
+                        endingMessage,
+                        85,
 
                         function () {
 
-                            // Final message
-
-                            setTimeout(function () {
-
-                                typeText(
-                                    endingText,
-                                    endingMessage,
-                                    85,
-
-                                    function () {
-
-                                        // Show music after writing
-
-                                        musicSection.classList.add("show");
-
-                                    }
-                                );
-
-                            }, 400);
+                            musicSection.classList.add("show");
 
                         }
                     );
@@ -142,25 +113,6 @@ mainScene.classList.add("opened");
     }, 2600);
 
 });
-
-
-// ===============================
-// VINYL ROTATION
-// ===============================
-
-const vinyl = document.getElementById("vinyl");
-
-function startVinyl() {
-
-    vinyl.classList.add("spinning");
-
-}
-
-function stopVinyl() {
-
-    vinyl.classList.remove("spinning");
-
-}
 
 
 // ===============================
